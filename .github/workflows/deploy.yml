@@ -75,7 +75,7 @@ jobs:
 
   deploy:
     name: Publish and deploy to AWS
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     needs: verify
     runs-on: ubuntu-latest
     permissions:
@@ -87,18 +87,20 @@ jobs:
       ECS_CLUSTER: melodex-cluster
       ECS_SERVICE: melodex-production
       TASK_DEFINITION_FAMILY: melodex-production
-      APPLICATION_URL: http://melodex-web-2006621000.ap-southeast-2.elb.amazonaws.com
+      APPLICATION_URL: ${{ vars.APPLICATION_URL }}
     steps:
       - uses: actions/checkout@v4
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::373117960272:role/melodex-github-actions-deploy
+          role-to-assume: arn:aws:iam::681311247029:role/melodex-github-actions-deploy
           aws-region: ${{ env.AWS_REGION }}
       - uses: aws-actions/amazon-ecr-login@v2
+      - name: Confirm the production endpoint is configured
+        run: test -n "$APPLICATION_URL"
       - name: Build and push immutable image
         id: image
         env:
-          REGISTRY: 373117960272.dkr.ecr.ap-southeast-2.amazonaws.com
+          REGISTRY: 681311247029.dkr.ecr.ap-southeast-2.amazonaws.com
           IMAGE_TAG: ${{ github.sha }}-${{ github.run_id }}
         run: |
           IMAGE_URI="$REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
