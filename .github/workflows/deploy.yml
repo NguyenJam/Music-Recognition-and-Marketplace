@@ -1,4 +1,4 @@
-name: Verify and deploy Melodex
+name: Melodex CI/CD
 
 on:
   pull_request:
@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Build and test deployment image
+    name: Build and verify
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -74,7 +74,7 @@ jobs:
           docker network rm melodex-ci 2>/dev/null || true
 
   deploy:
-    name: Publish and deploy to AWS
+    name: Deploy to Amazon ECS
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     needs: verify
     runs-on: ubuntu-latest
