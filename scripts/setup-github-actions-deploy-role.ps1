@@ -64,6 +64,14 @@ try {
     }
     & aws iam put-role-policy --role-name $roleName --policy-name MelodexEcrEcsDeploy --policy-document "file://$policyFile" | Out-Null
     if ($LASTEXITCODE -ne 0) { throw 'Could not apply the scoped ECR/ECS deployment policy.' }
+
+    $infrastructureRoleName = 'melodex-infra-deploy'
+    & aws iam get-role --role-name $infrastructureRoleName --query 'Role.Arn' --output text *> $null
+    if ($LASTEXITCODE -eq 0) {
+        & aws iam update-assume-role-policy --role-name $infrastructureRoleName --policy-document "file://$trustFile" | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw 'Could not update the Terraform role trust policy.' }
+    }
+
     Write-Host "GitHub Actions can now deploy main using arn:aws:iam::$accountId`:role/$roleName"
 } finally {
     Remove-Item -LiteralPath $trustFile,$policyFile -Force -ErrorAction SilentlyContinue
