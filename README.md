@@ -4,15 +4,13 @@ Melodex is a Java music discovery and marketplace website. Visitors can identify
 
 ## How the project is deployed
 
-GitHub stores the source code. Jenkins is available for local CI checks, and GitHub Actions verifies every pull request and deploys changes merged to `main`. The workflow builds the Spring Boot server, tests it against an isolated PostgreSQL test server, publishes an immutable container image to Amazon ECR, then updates Amazon ECS on Fargate behind the Application Load Balancer. AWS assumes a repository-and-branch-scoped IAM role through GitHub OIDC; no long-lived AWS access key is stored in GitHub. Neon hosts the shared PostgreSQL database; AWS does not create or copy a second database. Secrets Manager provides the Neon connection, Shazam key, and admin login to the running task. CloudWatch stores the application logs for seven days and provides the Melodex service dashboard.
+GitHub stores the source code. GitHub Actions verifies every pull request and deploys changes merged to `main`. The workflow builds the Spring Boot server, tests it against an isolated PostgreSQL test server, publishes an immutable container image to Amazon ECR, then updates Amazon ECS on Fargate behind the Application Load Balancer. AWS assumes a repository-and-branch-scoped IAM role through GitHub OIDC; no long-lived AWS access key is stored in GitHub. Neon hosts the shared PostgreSQL database; AWS does not create or copy a second database. Secrets Manager provides the Neon connection, Shazam key, and admin login to the running task. CloudWatch stores the application logs for seven days and provides the Melodex service dashboard.
 
 The environments are kept simple:
 
 - **Development:** Docker Compose on a team member’s computer, connected to the shared Neon database.
-- **Continuous integration and test:** Jenkins can run the Gradle checks locally. GitHub Actions runs the same server checks, starts an isolated PostgreSQL instance and application test server, and verifies `/api/health` before a release.
+- **Continuous integration and test:** GitHub Actions runs the server checks, starts an isolated PostgreSQL instance and application test server, and verifies `/api/health` before a release.
 - **Production:** one ECS Fargate service in AWS, reached through the load balancer. The deployment can be scaled to two tasks if needed.
-
-Jenkins remains local so it does not need a continuously running AWS virtual machine. Jenkins, Docker, and Terraform have no software licence fee; AWS infrastructure has usage charges.
 
 ## Local development
 
@@ -26,21 +24,7 @@ On first use, the setup asks for the pooled PostgreSQL URL from Neon’s **Conne
 
 Open <http://localhost:8080>. The database is in Neon, not in a local PostgreSQL container. Changes to catalogue metadata, seller listings, and purchase requests are shared by instances using the same Neon database. Browser-only cart, collection, wantlist, and saved-search data stays in that browser.
 
-## Jenkins CI
-
-Jenkins runs locally in Docker and is bound to `localhost:8081`. Start it with:
-
-```powershell
-docker compose --profile ci up -d jenkins
-```
-
-For first-time setup, get the initial password with:
-
-```powershell
-docker exec melodex-jenkins-1 cat /var/jenkins_home/secrets/initialAdminPassword
-```
-
-Create a Jenkins Pipeline job using **Pipeline script from SCM**, select Git, enter the repository URL and `main` branch, and use `Jenkinsfile` as the script path. The pipeline runs `:server:check` and `:server:bootJar`, then archives the JAR. This validates code independently of the production release workflow.
+## Continuous integration and deployment
 
 The GitHub Actions workflow at `.github/workflows/deploy.yml` runs on pull requests and pushes to `main`. Pull requests build and smoke-test the app against a temporary PostgreSQL test server. After a successful push to `main`, the workflow assumes the `melodex-github-actions-deploy` IAM role, pushes an immutable image to ECR, registers a new ECS task definition, waits for a healthy ECS rollout, and calls `/api/health`. The role is restricted to this repository's `main` branch. Configure it once with `scripts/setup-github-actions-deploy-role.ps1` using an AWS administrator profile. The workflow does not read or write catalogue records during a build; the deployed app continues using the shared Neon database through its runtime secret. Database schema changes must be expressed by the SQL initialization or an explicit migration. The manual `scripts/deploy-ecs.ps1` remains available for an initial or recovery release.
 
@@ -127,13 +111,12 @@ Terraform asks for confirmation before deletion. The runtime secret uses a seven
 
 The AWS Price List API for **Asia Pacific (Sydney)** returned Fargate rates of **US$0.04856 per vCPU-hour** and **US$0.00532 per GB-hour**. At the configured 0.5 vCPU and 2 GB, one task running continuously for 730 hours is about **US$25.49/month**. The current Application Load Balancer base rate is **US$0.0252/hour** (about **US$18.40/month**), plus **US$0.008 per LCU-hour**. One LCU used continuously would add **US$5.84/month**. Two load-balancer IPv4 addresses and one task IPv4 address at US$0.005/address-hour add about **US$10.95/month**. The runtime secret is about **US$0.40/month**. See the [AWS Fargate](https://aws.amazon.com/fargate/pricing/), [Elastic Load Balancing](https://aws.amazon.com/elasticloadbalancing/pricing/), [public IPv4](https://aws.amazon.com/vpc/pricing/), and [Secrets Manager](https://aws.amazon.com/secrets-manager/pricing/) price pages.
 
-That is roughly **US$61/month before** log ingestion, image storage, data transfer, taxes, or higher request volume. Actual billing varies with use and region. The estimate assumes one task runs all month and the load balancer uses one LCU each hour. There is no NAT gateway or AWS-hosted Jenkins instance in this design. Review the Terraform plan and AWS billing before deployment; AWS budgets notify but do not automatically cap or stop spending.
+That is roughly **US$61/month before** log ingestion, image storage, data transfer, taxes, or higher request volume. Actual billing varies with use and region. The estimate assumes one task runs all month and the load balancer uses one LCU each hour. There is no NAT gateway in this design. Review the Terraform plan and AWS billing before deployment; AWS budgets notify but do not automatically cap or stop spending.
 
 ## Project layout
 
 - `server/` — Spring Boot website, API, database access, and Shazam integration.
 - `compose.yaml`, `Dockerfile`, and `infra/nginx.conf` — local container development.
-- `Jenkinsfile` — Jenkins continuous integration pipeline.
 - `infra/terraform/` — AWS VPC, Application Load Balancer, ECS/Fargate, ECR, IAM, Secrets Manager, and CloudWatch resources, including the service dashboard.
 - `.github/workflows/deploy.yml` — pull request verification and main-branch release to ECR/ECS.
 - `scripts/setup-github-actions-deploy-role.ps1` — configures the repository-scoped GitHub OIDC deploy role.
