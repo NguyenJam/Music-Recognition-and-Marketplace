@@ -59,10 +59,20 @@ try {
 }
 
 if ($connectionUri.Scheme -notin @('postgresql', 'postgres') -or
-    -not $connectionUri.Host.EndsWith('.neon.tech', [StringComparison]::OrdinalIgnoreCase) -or
-    $connectionUri.Host -notmatch '-pooler\.') {
+    -not $connectionUri.Host.EndsWith('.neon.tech', [StringComparison]::OrdinalIgnoreCase)) {
     $connectionString = $null
-    throw 'Use the pooled PostgreSQL URI from Neon (the hostname includes -pooler and ends with .neon.tech).'
+    throw 'Use a PostgreSQL connection URI from Neon (the hostname must end with .neon.tech).'
+}
+
+$databaseHost = $connectionUri.Host
+if ($databaseHost -notmatch '-pooler\.') {
+    if ($databaseHost -match '^(ep-[^.]+)(\..+)$') {
+        $databaseHost = "$($Matches[1])-pooler$($Matches[2])"
+        Write-Host 'Direct Neon URI detected; using its pooled endpoint for the app.'
+    } else {
+        $connectionString = $null
+        throw 'The Neon endpoint hostname could not be converted to its pooled form.'
+    }
 }
 
 $userInfo = $connectionUri.UserInfo
@@ -89,7 +99,7 @@ $query = $connectionUri.Query.TrimStart('?')
 if ($query.IndexOf('sslmode=', [StringComparison]::OrdinalIgnoreCase) -lt 0) {
     $query = if ($query) { "$query&sslmode=require" } else { 'sslmode=require' }
 }
-$jdbcUrl = "jdbc:postgresql://$($connectionUri.Host)$portPart/$databaseName`?$query"
+$jdbcUrl = "jdbc:postgresql://$databaseHost$portPart/$databaseName`?$query"
 
 function ConvertTo-ComposeEnvValue([string]$value) {
     $escaped = $value.Replace('\', '\\').Replace("'", "\'")

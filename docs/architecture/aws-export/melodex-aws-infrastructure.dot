@@ -1,0 +1,430 @@
+digraph "AWS Cloud | Melodex production" {
+	graph [bb="0,0,2077.4,1260.1",
+		bgcolor="#FFFFFF",
+		compound=true,
+		dpi=135,
+		fontcolor="#232F3E",
+		fontname=Arial,
+		fontsize=16,
+		label="",
+		nodesep=0.62,
+		outputorder=edgesfirst,
+		overlap=false,
+		pad=0.35,
+		rankdir=TB,
+		ranksep=0.95,
+		splines=ortho
+	];
+	node [fixedsize=true,
+		fontcolor="#232F3E",
+		fontname=Arial,
+		fontsize=10,
+		height=1.4,
+		imagescale=true,
+		label="\N",
+		labelloc=b,
+		margin=0.10,
+		shape=box,
+		style=rounded,
+		width=1.4
+	];
+	edge [arrowsize=0.75,
+		color="#566573",
+		fontcolor="#37475A",
+		fontname=Arial,
+		fontsize=9,
+		penwidth=1.25
+	];
+	subgraph "cluster_AWS Cloud | Account 681311247029" {
+		graph [bb="122.4,8,1783.4,1064.8",
+			bgcolor="#FFFFFF",
+			color="#232F3E",
+			fontcolor="#232F3E",
+			fontname=Arial,
+			fontsize=16,
+			label="AWS Cloud | Account 681311247029",
+			labeljust=l,
+			labelloc=t,
+			lheight=0.26,
+			lp="262.4,1051.4",
+			lwidth=3.67,
+			margin=22,
+			pencolor="#AEB6BE",
+			penwidth=2.0,
+			rankdir=LR,
+			shape=box,
+			style=solid
+		];
+		subgraph "cluster_Region | ap-southeast-2" {
+			graph [bb="144.4,30,1633.4,1012.3",
+				bgcolor="#FFFFFF",
+				color="#68778A",
+				fontcolor="#37475A",
+				fontname=Arial,
+				fontsize=13,
+				label="Region | ap-southeast-2",
+				labeljust=l,
+				labelloc=t,
+				lheight=0.21,
+				lp="224.4,1000.8",
+				lwidth=2.00,
+				margin=18,
+				pencolor="#AEB6BE",
+				penwidth=1.3,
+				rankdir=LR,
+				shape=box,
+				style=rounded
+			];
+			subgraph "cluster_VPC | melodex-vpc | 10.40.0.0/16" {
+				graph [bb="162.4,48,815.4,971.3",
+					bgcolor="#F7FBF6",
+					color="#3F8624",
+					fontcolor="#2F6B1F",
+					fontname=Arial,
+					fontsize=13,
+					label="VPC | melodex-vpc | 10.40.0.0/16",
+					labeljust=l,
+					labelloc=t,
+					lheight=0.21,
+					lp="270.9,959.8",
+					lwidth=2.79,
+					margin=18,
+					pencolor="#AEB6BE",
+					penwidth=1.8,
+					rankdir=LR,
+					shape=box,
+					style=rounded
+				];
+				subgraph "cluster_Availability Zone | ap-southeast-2a" {
+					graph [bb="180.4,633.8,361.4,885.6",
+						bgcolor="#F5F9FC",
+						color="#77A9C8",
+						fontcolor="#386B8A",
+						fontname=Arial,
+						fontsize=11,
+						label="Availability Zone | ap-southeast-2a",
+						labeljust=l,
+						labelloc=t,
+						lheight=0.19,
+						lp="270.9,874.85",
+						lwidth=2.29,
+						margin=14,
+						pencolor="#AEB6BE",
+						penwidth=1.2,
+						rankdir=LR,
+						shape=box,
+						style=dashed
+					];
+					subgraph "cluster_Public subnet | 10.40.0.0/24" {
+						graph [bb="201.4,647.8,339.4,848.6",
+							bgcolor="#EAF4FA",
+							color="#78AFCB",
+							fontcolor="#386B8A",
+							fontname=Arial,
+							fontsize=10,
+							label="Public subnet | 10.40.0.0/24",
+							labeljust=l,
+							labelloc=t,
+							lheight=0.17,
+							lp="270.15,838.6",
+							lwidth=1.69,
+							margin=12,
+							pencolor="#AEB6BE",
+							penwidth=1.0,
+							rankdir=LR,
+							shape=box,
+							style=rounded
+						];
+						subnet_a	[height=1.9,
+							image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/aws/network\public-subnet.png",
+							label="ALB attachment",
+							pos="270.4,728.2",
+							shape=none];
+					}
+				}
+				subgraph "cluster_Availability Zone | ap-southeast-2b" {
+					graph [bb="379.4,590.6,677.4,928.8",
+						bgcolor="#F5F9FC",
+						color="#77A9C8",
+						fontcolor="#386B8A",
+						fontname=Arial,
+						fontsize=11,
+						label="Availability Zone | ap-southeast-2b",
+						labeljust=l,
+						labelloc=t,
+						lheight=0.19,
+						lp="469.9,918.05",
+						lwidth=2.29,
+						margin=14,
+						pencolor="#AEB6BE",
+						penwidth=1.2,
+						rankdir=LR,
+						shape=box,
+						style=dashed
+					];
+					subgraph "cluster_Public subnet | 10.40.1.0/24" {
+						graph [bb="393.4,604.6,663.4,891.8",
+							bgcolor="#EAF4FA",
+							color="#78AFCB",
+							fontcolor="#386B8A",
+							fontname=Arial,
+							fontsize=10,
+							label="Public subnet | 10.40.1.0/24",
+							labeljust=l,
+							labelloc=t,
+							lheight=0.17,
+							lp="462.15,881.8",
+							lwidth=1.69,
+							margin=12,
+							pencolor="#AEB6BE",
+							penwidth=1.0,
+							rankdir=LR,
+							shape=box,
+							style=rounded
+						];
+						subnet_b	[height=1.9,
+							image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/aws/network\public-subnet.png",
+							label="ECS task placement",
+							pos="455.4,728.2",
+							shape=none];
+						service	[height=3.1,
+							image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/aws/compute\elastic-container-service-service.png",
+							label="Amazon ECS service | AWS Fargate
+melodex-production · 1 running task
+Task security group: TCP 8080 from ALB security group
+Public \
+IP enabled",
+							pos="601.4,728.2",
+							shape=none];
+					}
+				}
+				igw	[height=2.3,
+					image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/aws/network\internet-gateway.png",
+					label="Internet Gateway
+melodex-internet-gateway",
+					pos="747.4,449.3",
+					shape=none];
+				alb	[height=2.7,
+					image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/aws/network\elb-application-load-balancer.png",
+					label="Application Load Balancer
+melodex-web · HTTP :80
+Security group: TCP 80 from internet",
+					pos="569.4,163.2",
+					shape=none];
+				route_table	[height=2.3,
+					image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/aws/network\route-table.png",
+					label="Public route table
+0.0.0.0/0 → Internet Gateway",
+					pos="747.4,728.2",
+					shape=none];
+				igw -> alb	[dir=forward,
+					fontcolor="#2D3436",
+					fontname="Sans-Serif",
+					fontsize=13,
+					label="HTTP :80",
+					lp="692.02,324.25",
+					pos="e,619.52,256 730.6,366.76 730.6,314.22 730.6,256 730.6,256 730.6,256 628.91,256 628.91,256"];
+				alb -> service	[dir=forward,
+					fontcolor="#2D3436",
+					fontname="Sans-Serif",
+					fontsize=13,
+					label="HTTP :8080 · target group",
+					lp="576.77,449.3",
+					pos="e,585.4,616.85 585.4,260.33 585.4,260.33 585.4,607.46 585.4,607.46"];
+				route_table -> igw	[dir=forward,
+					fontcolor="#2D3436",
+					fontname="Sans-Serif",
+					fontsize=13,
+					label=route,
+					lp="762.4,574.35",
+					pos="e,777.64,531.64 777.64,645.65 777.64,645.65 777.64,541.03 777.64,541.03"];
+				route_table -> subnet_a	[constraint=false,
+					dir=forward,
+					fontcolor="#2D3436",
+					fontname="Sans-Serif",
+					fontsize=13,
+					pos="e,287.2,660.27 757.48,645.58 757.48,603.04 757.48,560 757.48,560 757.48,560 287.2,560 287.2,560 287.2,560 287.2,650.88 287.2,650.88",
+					style=dotted];
+				route_table -> subnet_b	[constraint=false,
+					dir=forward,
+					fontcolor="#2D3436",
+					fontname="Sans-Serif",
+					fontsize=13,
+					pos="e,455.4,660.15 737.32,645.43 737.32,615.08 737.32,588 737.32,588 737.32,588 455.4,588 455.4,588 455.4,588 455.4,650.76 455.4,650.76",
+					style=dotted];
+				alb -> subnet_a	[constraint=false,
+					dir=forward,
+					fontcolor="#2D3436",
+					fontname="Sans-Serif",
+					fontsize=13,
+					pos="e,253.6,660.02 519.01,163 429.85,163 253.6,163 253.6,163 253.6,163 253.6,650.63 253.6,650.63",
+					style=dotted];
+				alb -> subnet_b	[constraint=false,
+					dir=forward,
+					fontcolor="#2D3436",
+					fontname="Sans-Serif",
+					fontsize=13,
+					pos="e,505.36,728 535,260.29 535,421.78 535,728 535,728 535,728 514.75,728 514.75,728",
+					style=dotted];
+				service -> igw	[dir=forward,
+					fontcolor="#2D3436",
+					fontname="Sans-Serif",
+					fontsize=13,
+					label=egress,
+					lp="649.15,574.35",
+					pos="e,717.16,531.88 651.5,621 682.79,621 717.16,621 717.16,621 717.16,621 717.16,541.27 717.16,541.27"];
+			}
+			ecr	[height=2.3,
+				image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/aws/compute\ec2-container-registry.png",
+				label="Amazon ECR
+melodex · immutable tags · keep 10",
+				pos="1127.4,728.2",
+				shape=none];
+			secrets	[height=2.3,
+				image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/aws/security\secrets-manager.png",
+				label="AWS Secrets Manager
+melodex/runtime",
+				pos="1273.4,728.2",
+				shape=none];
+			logs	[height=2.3,
+				image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/aws/management\cloudwatch-logs.png",
+				label="Amazon CloudWatch Logs
+/melodex/production · 7-day retention",
+				pos="1419.4,728.2",
+				shape=none];
+			dashboard	[height=2.3,
+				image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/aws/management\cloudwatch.png",
+				label="Amazon CloudWatch dashboard
+Melodex-Service-Monitoring",
+				pos="1565.4,728.2",
+				shape=none];
+			ecr -> service	[constraint=false,
+				dir=forward,
+				fontcolor="#2D3436",
+				fontname="Sans-Serif",
+				fontsize=13,
+				label="image pull",
+				lp="1002.4,1081.1",
+				pos="e,651.36,641 1127.4,645.69 1127.4,642.72 1127.4,641 1127.4,641 1127.4,641 660.75,641 660.75,641",
+				style=dashed];
+			secrets -> service	[constraint=false,
+				dir=forward,
+				fontcolor="#2D3436",
+				fontname="Sans-Serif",
+				fontsize=13,
+				label="runtime secrets",
+				lp="835.4,1081.1",
+				pos="e,651.63,636 1273.4,645.52 1273.4,639.66 1273.4,636 1273.4,636 1273.4,636 661.03,636 661.03,636",
+				style=dashed];
+			service -> logs	[constraint=false,
+				dir=forward,
+				fontcolor="#2D3436",
+				fontname="Sans-Serif",
+				fontsize=13,
+				label="application logs",
+				lp="741.4,1081.1",
+				pos="e,1419.4,810.72 651.64,825 829.62,825 1419.4,825 1419.4,825 1419.4,825 1419.4,820.11 1419.4,820.11",
+				style=dotted];
+			service -> dashboard	[constraint=false,
+				dir=forward,
+				fontcolor="#2D3436",
+				fontname="Sans-Serif",
+				fontsize=13,
+				label="ECS metrics",
+				lp="1253.4,1081.1",
+				pos="e,1582.2,645.76 651.73,631 852.08,631 1582.2,631 1582.2,631 1582.2,631 1582.2,636.37 1582.2,636.37",
+				style=dotted];
+			alb -> dashboard	[constraint=false,
+				dir=forward,
+				fontcolor="#2D3436",
+				fontname="Sans-Serif",
+				fontsize=13,
+				label="ALB metrics",
+				lp="1251.2,449.3",
+				pos="e,1548.6,645.62 619.64,251 819.67,251 1548.6,251 1548.6,251 1548.6,251 1548.6,636.23 1548.6,636.23",
+				style=dotted];
+		}
+		task_role	[height=2.3,
+			image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/aws/security\identity-and-access-management-iam-role.png",
+			label="IAM task execution role
+melodex-task-execution",
+			pos="1711.4,728.2",
+			shape=none];
+		task_role -> service	[constraint=false,
+			dir=forward,
+			fontcolor="#2D3436",
+			fontname="Sans-Serif",
+			fontsize=13,
+			label="task execution",
+			lp="926.4,1081.1",
+			pos="e,651.61,626 1711.4,645.71 1711.4,634.08 1711.4,626 1711.4,626 1711.4,626 661.01,626 661.01,626",
+			style=dashed];
+	}
+	subgraph "cluster_External services" {
+		graph [bb="1791.4,64.4,2069.4,308",
+			bgcolor="#FFFFFF",
+			color="#7A8793",
+			fontcolor="#37475A",
+			fontname=Arial,
+			fontsize=13,
+			label="External services",
+			labeljust=l,
+			labelloc=t,
+			lheight=0.21,
+			lp="1850.8,296.5",
+			lwidth=1.43,
+			margin=16,
+			pencolor="#AEB6BE",
+			penwidth=1.2,
+			rankdir=LR,
+			shape=box,
+			style=dashed
+		];
+		neon	[height=2.3,
+			image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/onprem/database\postgresql.png",
+			label="Neon PostgreSQL
+TLS :5432",
+			pos="1857.4,163.2",
+			shape=none];
+		shazam	[height=2.3,
+			image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/generic/blank\blank.png",
+			label="Shazam / RapidAPI
+HTTPS :443",
+			pos="2003.4,163.2",
+			shape=none];
+	}
+	user	[height=1.9,
+		image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/onprem/client\user.png",
+		label="Melodex user",
+		pos="50.4,1191.7",
+		shape=none];
+	internet	[height=1.9,
+		image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/onprem/network\internet.png",
+		label="Public internet",
+		pos="50.4,728.2",
+		shape=none];
+	user -> internet	[dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		pos="e,50.4,796.49 50.4,1123.3 50.4,1123.3 50.4,805.89 50.4,805.89"];
+	internet -> igw	[dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		pos="e,697.27,449 50.4,659.9 50.4,577.24 50.4,449 50.4,449 50.4,449 687.88,449 687.88,449"];
+	igw -> neon	[dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		label="TLS :5432",
+		lp="854.9,324.25",
+		pos="e,1807.2,163 764.2,366.87 764.2,282.3 764.2,163 764.2,163 764.2,163 1797.8,163 1797.8,163"];
+	igw -> shazam	[dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		label="HTTPS :443",
+		lp="1541.2,324.25",
+		pos="e,2003.4,245.87 797.41,449 1031,449 2003.4,449 2003.4,449 2003.4,449 2003.4,255.26 2003.4,255.26"];
+}

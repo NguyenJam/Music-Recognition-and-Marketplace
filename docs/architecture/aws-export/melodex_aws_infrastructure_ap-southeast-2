@@ -1,0 +1,63 @@
+digraph "Melodex AWS Infrastructure  ap-southeast-2" {
+	graph [bgcolor="#FFFFFF" dpi=150 fontcolor="#2D3436" fontname=Arial fontsize=13 label="" nodesep=0.80 pad=1.4 rankdir=LR ranksep=2.0 size="32,22" splines=ortho]
+	node [fixedsize=true fontcolor="#2D3436" fontname=Arial fontsize=11 height=1.4 imagescale=true labelloc=b shape=box style=rounded width=1.4]
+	edge [color="#7B8894" fontname=Arial fontsize=10]
+	"46cc5d489b40445d83b85117ca3b76e5" [label="Web Users
+(Internet)" height=2.3 image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/onprem/client\users.png" shape=none]
+	"026220cdc86c47a997619391cad7caeb" [label="melodex-internet-gateway
+Internet Gateway" height=2.3 image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/aws/network\internet-gateway.png" shape=none]
+	b67bf68bdea943e88401c74d687ebe45 [label="melodex-public-routes
+0.0.0.0/0 -> IGW" height=2.3 image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/aws/network\route-table.png" shape=none]
+	a31e04d2cd10423c801ea66a9d035746 [label="melodex-web
+ALB (internet-facing)
+HTTP :80 -> TG :8080
+SG: 0.0.0.0/0 TCP/80" height=3.1 image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/aws/network\elb-application-load-balancer.png" shape=none]
+	"9fa57b36b9974fabafd34dc60d1cbd0d" [label="melodex-public-1
+ap-southeast-2a
+10.40.0.0/24
+(ALB node - no running task)" height=3.1 image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/aws/network\public-subnet.png" shape=none]
+	ce297ccbe0f24fdf87c54b16ecb09bda [label="melodex-public-2
+ap-southeast-2b
+10.40.1.0/24" height=2.7 image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/aws/network\public-subnet.png" shape=none]
+	"4d740fe343ee43eb8513148fe62f7150" [label="melodex-cluster
+ECS Service: melodex-production
+(Fargate)" height=2.7 image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/aws/compute\elastic-container-service.png" shape=none]
+	fb47745c32274699bad1bb26a969624a [label="Fargate Task
+melodex-production
+10.40.1.48
+SG: TCP/8080 from ALB SG only
+Desired:1 Running:1" height=3.5 image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/aws/compute\fargate.png" shape=none]
+	"91e77e0c1dfc4d17a9df763b83e4ff9d" [label="ECR: melodex
+Immutable image tags" height=2.3 image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/aws/compute\ec2-container-registry.png" shape=none]
+	"62862bcbd6ed4daa9569b45410def05c" [label="Secrets Manager
+melodex/runtime" height=2.3 image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/aws/security\secrets-manager.png" shape=none]
+	c9040a9136694cd290746c9b14ba9802 [label="melodex-task-execution
+IAM Execution Role" height=2.3 image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/aws/security\identity-and-access-management-iam-role.png" shape=none]
+	"5b16af6e679747f28566dc9cab29d193" [label="CloudWatch Logs
+/melodex/production
+7-day retention" height=2.7 image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/aws/management\cloudwatch-logs.png" shape=none]
+	"3479b69dca104f20a984b2d687034c7b" [label="CloudWatch Dashboard
+Melodex-Service-Monitoring" height=2.3 image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/aws/management\cloudwatch.png" shape=none]
+	dbc4b40692c0451ea9ec4adeb9fc6ca9 [label="Neon PostgreSQL
+(External - outside AWS)
+TLS :5432" height=2.7 image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/onprem/database\postgresql.png" shape=none]
+	"52f342abda1144749b782e2427205c71" [label="Shazam RapidAPI
+(External - outside AWS)
+HTTPS :443" height=2.7 image="C:\Users\j_ms0\AppData\Local\uv\cache\archive-v0\iwcAzITtBUnkk-3e\Lib\site-packages\resources/onprem/compute\server.png" shape=none]
+	"46cc5d489b40445d83b85117ca3b76e5" -> "026220cdc86c47a997619391cad7caeb" [label="HTTP :80" color="#232F3E" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=bold]
+	"026220cdc86c47a997619391cad7caeb" -> a31e04d2cd10423c801ea66a9d035746 [label="HTTP :80" color="#232F3E" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=bold]
+	a31e04d2cd10423c801ea66a9d035746 -> fb47745c32274699bad1bb26a969624a [label="TG melodex-app :8080
+GET /api/health->200" color="#FF9900" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=bold]
+	a31e04d2cd10423c801ea66a9d035746 -> "9fa57b36b9974fabafd34dc60d1cbd0d" [label="spans AZ-a
+(no task)" color="#FF9900" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=dashed]
+	"026220cdc86c47a997619391cad7caeb" -> b67bf68bdea943e88401c74d687ebe45 [label="0.0.0.0/0 route" color="#7F8C8D" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=dashed]
+	b67bf68bdea943e88401c74d687ebe45 -> ce297ccbe0f24fdf87c54b16ecb09bda [label="assoc." color="#7F8C8D" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=dashed]
+	"4d740fe343ee43eb8513148fe62f7150" -> fb47745c32274699bad1bb26a969624a [label=manages color="#7D3C98" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=dashed]
+	fb47745c32274699bad1bb26a969624a -> c9040a9136694cd290746c9b14ba9802 [label=assumes color="#2E86AB" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=dashed]
+	c9040a9136694cd290746c9b14ba9802 -> "91e77e0c1dfc4d17a9df763b83e4ff9d" [label="pull image (HTTPS)" color="#2E86AB" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=dashed]
+	c9040a9136694cd290746c9b14ba9802 -> "62862bcbd6ed4daa9569b45410def05c" [label=GetSecretValue color="#2E86AB" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=dashed]
+	c9040a9136694cd290746c9b14ba9802 -> "5b16af6e679747f28566dc9cab29d193" [label=PutLogEvents color="#2E86AB" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=dashed]
+	"5b16af6e679747f28566dc9cab29d193" -> "3479b69dca104f20a984b2d687034c7b" [label="feeds metrics" color="#2E86AB" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=dashed]
+	fb47745c32274699bad1bb26a969624a -> dbc4b40692c0451ea9ec4adeb9fc6ca9 [label="TLS :5432" color="#27AE60" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=solid]
+	fb47745c32274699bad1bb26a969624a -> "52f342abda1144749b782e2427205c71" [label="HTTPS :443" color="#8E44AD" dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13 style=solid]
+}
