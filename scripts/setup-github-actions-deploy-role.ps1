@@ -30,7 +30,7 @@ $trustPolicy = @{
         Action = 'sts:AssumeRoleWithWebIdentity'
         Condition = @{ StringEquals = @{
             'token.actions.githubusercontent.com:aud' = 'sts.amazonaws.com'
-            'token.actions.githubusercontent.com:sub' = 'repo:NguyenJam/Music-Recognition-and-Marketplace:ref:refs/heads/main'
+            'token.actions.githubusercontent.com:sub' = 'repo:NguyenJam@128838768/Music-Recognition-and-Marketplace@1442864783:ref:refs/heads/main'
         } }
     })
 } | ConvertTo-Json -Depth 8 -Compress
@@ -64,6 +64,14 @@ try {
     }
     & aws iam put-role-policy --role-name $roleName --policy-name MelodexEcrEcsDeploy --policy-document "file://$policyFile" | Out-Null
     if ($LASTEXITCODE -ne 0) { throw 'Could not apply the scoped ECR/ECS deployment policy.' }
+
+    $infrastructureRoleName = 'melodex-infra-deploy'
+    & aws iam get-role --role-name $infrastructureRoleName --query 'Role.Arn' --output text *> $null
+    if ($LASTEXITCODE -eq 0) {
+        & aws iam update-assume-role-policy --role-name $infrastructureRoleName --policy-document "file://$trustFile" | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw 'Could not update the Terraform role trust policy.' }
+    }
+
     Write-Host "GitHub Actions can now deploy main using arn:aws:iam::$accountId`:role/$roleName"
 } finally {
     Remove-Item -LiteralPath $trustFile,$policyFile -Force -ErrorAction SilentlyContinue
