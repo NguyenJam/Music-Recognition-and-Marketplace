@@ -20,7 +20,9 @@ Install Docker Desktop with its Linux container engine. Clone the project, open 
 .\scripts\run.ps1
 ```
 
-On first use, the setup asks for the pooled PostgreSQL URL from Neon’s **Connect** panel. It saves the connection in the ignored `.env` file. Each teammate enters the same application-role connection on their own computer. Do not commit `.env`, `application-private.properties`, or any credentials.
+The launcher uses a complete local configuration when one is available. On a fresh clone it loads the shared Neon, Shazam, and admin settings from AWS Secrets Manager for the current run. The AWS CLI uses `AWS_PROFILE` or the `aevum` profile by default. On a new machine, install AWS CLI v2.32 or later and run the launcher with `-SignIn` to open AWS sign-in and continue automatically. The AWS identity needs permission to read the Melodex runtime secret. Use `-AwsProfile NAME` to select a different profile.
+
+Use `-UseLocalSettings` to run with your own ignored `.env` file. In this mode, the launcher can prompt for a Neon connection URI if the database settings are missing. Keep credentials in your local environment or in Secrets Manager.
 
 Open <http://localhost:8080>. The database is in Neon, not in a local PostgreSQL container. Changes to catalogue metadata, seller listings, and purchase requests are shared by instances using the same Neon database. Browser-only cart, collection, wantlist, and saved-search data stays in that browser.
 
