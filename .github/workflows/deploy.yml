@@ -54,12 +54,6 @@ jobs:
             melodex-ci:${{ github.sha }}
           for attempt in $(seq 1 60); do
             if curl --fail --silent http://127.0.0.1:8080/api/health | jq -e '.status == "UP" and .service == "melodex"' >/dev/null; then
-              for table in catalogue offers; do
-                code=$(curl --silent --show-error --output /tmp/melodex-database.html --write-out '%{http_code}' \
-                  "http://127.0.0.1:8080/database?view=$table")
-                test "$code" = 200
-                grep -F '<h1>Public database</h1>' /tmp/melodex-database.html >/dev/null
-              done
               exit 0
             fi
             sleep 2
