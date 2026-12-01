@@ -45,6 +45,24 @@ public class SiteController {
                 null, null, "newest", 1, "catalogue", model);
     }
 
+    @GetMapping("/database")
+    public String database(@RequestParam(defaultValue = "catalogue") String view,
+                           @RequestParam(defaultValue = "") String query,
+                           @RequestParam(defaultValue = "") String artist,
+                           @RequestParam(defaultValue = "1") int page,
+                           Model model) {
+        boolean offers = "offers".equals(view);
+        model.addAttribute("offers", offers);
+        model.addAttribute("view", offers ? "offers" : "catalogue");
+        model.addAttribute("query", query.strip());
+        model.addAttribute("artist", artist.strip());
+        model.addAttribute("results", offers
+                ? catalog.searchMarketplace(query, artist, null, null, null, null, null,
+                        null, null, null, null, "newest", page, 25)
+                : catalog.searchCatalogue(artist, query, page, 25));
+        return "database";
+    }
+
     @PostMapping("/catalogue/search")
     public String searchCatalogue(@RequestParam(required = false) String artist,
                                   @RequestParam(required = false) String track,
