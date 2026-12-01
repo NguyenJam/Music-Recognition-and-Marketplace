@@ -1,0 +1,121 @@
+.database-main {
+  width: min(1152px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 64px) 0 64px;
+}
+
+.database-main h1 {
+  margin: 0;
+  font: 700 clamp(36px, 5vw, 58px)/1.1 var(--serif);
+}
+
+.database-intro {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 14px 0 26px;
+}
+
+.database-tabs,
+.database-search,
+.database-pagination {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.database-search {
+  padding: 16px;
+  margin: 18px 0 28px;
+  gap: 12px;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+.database-search label {
+  display: grid;
+  flex: 1 1 185px;
+  max-width: 380px;
+  min-width: 0;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.database-search input[type="search"] {
+  width: 100%;
+  height: 44px;
+  padding: 8px 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font: inherit;
+}
+
+.database-main .button {
+  min-height: 44px;
+}
+
+.database-main h2 {
+  margin: 0;
+  font: 700 25px var(--serif);
+}
+
+.database-count,
+.database-empty {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 6px 0 14px;
+}
+
+.database-table {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.database-table table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 600px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.database-table th,
+.database-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.database-table thead {
+  background: var(--paper);
+}
+
+.database-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.database-table tr > :last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.database-pagination {
+  align-items: center;
+  justify-content: center;
+  margin-top: 18px;
+  gap: 16px;
+  font-size: 13px;
+}
+
+@media (max-width: 520px) {
+  .database-main {
+    width: calc(100% - 28px);
+  }
+
+  .database-search label {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
