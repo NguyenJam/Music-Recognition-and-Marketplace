@@ -1,8 +1,10 @@
 .git
 .gradle
+.env
+.env.*
 **/build
 artifacts
 local.properties
-application-private.properties
+**/application-private.properties
 infra/terraform/.terraform
 infra/terraform/*.tfstate

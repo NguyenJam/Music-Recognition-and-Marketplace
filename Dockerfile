@@ -1,10 +1,10 @@
-FROM eclipse-temurin:21-jdk AS build
+FROM gradle:8.14.3-jdk21 AS build
 
 WORKDIR /workspace
-COPY gradlew settings.gradle build.gradle gradle.properties ./
-COPY gradle ./gradle
+COPY settings.gradle build.gradle gradle.properties ./
 COPY server ./server
-RUN sed -i 's/\r$//' gradlew && chmod +x gradlew && ./gradlew --no-daemon :server:bootJar
+RUN --mount=type=cache,target=/tmp/melodex-gradle \
+    gradle --gradle-user-home /tmp/melodex-gradle --no-daemon :server:bootJar
 
 FROM eclipse-temurin:21-jre
 
